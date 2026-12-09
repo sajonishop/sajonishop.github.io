@@ -34,6 +34,12 @@ body.onprod .wa{display:none}
 .adk{margin-top:8px;color:var(--pink);font-size:13px;text-decoration:underline;min-height:36px}.adn{padding:12px 14px;color:var(--mut);font-size:13px}
 .adv{font-size:13px;margin-top:6px}.adv.ok{color:#1E7B4F}.adv.hint{color:var(--mut)}.adv.wn{color:#8a5200;background:#FFF4DC;border-radius:10px;padding:8px 11px}
 #f-vill{width:100%;min-height:48px;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font:inherit;background:#fff}
+
+/* v15 */
+html,body,#view{overflow-anchor:none}
+.cats{gap:10px}.cat{border-radius:16px}.cat .im{height:100px;padding-top:6px}.cat .im img{max-height:94px}.cat::before{width:84px;height:84px;top:8px}
+.cat .lb{margin:0 6px 6px;padding:4px 2px;min-height:34px;font-size:13px;border-radius:10px;line-height:1.25}
+.ct{border-radius:16px;padding:5px 5px 6px}.ct .im{height:86px}.ct .im img{max-height:80px}.ct .n{font-size:13px;min-height:30px;margin-top:4px}.ct .c{min-width:22px;padding:0 6px;font-size:11px;top:5px;right:5px}
 </style>
 <script src="upazila.js" defer></script></head>
 <body>
@@ -265,7 +271,6 @@ function cartMsg(){
     L.push((i+1)+') '+p.n+' ('+pcode(p)+')');
     L.push('   সাইজ: '+l.s+(cn?' · রং: '+cn:'')+' · পরিমাণ: '+bn(l.q)+'টি');
     L.push('   দাম: '+money(p.p*l.q));
-    L.push('   ছবি: '+itemImg(p,l.k));
     L.push('   লিংক: '+location.href.split('#')[0]+'#product-'+p.id,'')});
   L.push('মোট: '+money(tot),'','আমার নাম:','ফোন নম্বর:','সম্পূর্ণ ঠিকানা:');return L.join('\n')}
 function shareImageFile(u){
@@ -296,7 +301,7 @@ function orderMsg(p){
   var L=[hi,'','পণ্য: '+p.n,'পণ্য কোড: '+pcode(p)];
   if(p.k&&p.k[0]!==''&&CLR[st.color])L.push('রং: '+CLR[st.color][0]);
   if(st.size)L.push('সাইজ: '+st.size);
-  L.push('পরিমাণ: ১টি','দাম: '+money(p.p),'ছবি: '+absUrl((p.ci&&p.ci[(CLR[st.color]||[''])[0]])||(p.g&&p.g[st.gi||0])||p.u||''),'লিংক: '+location.href.split('#')[0]+'#product-'+p.id,'','আমার নাম:','ফোন নম্বর:','সম্পূর্ণ ঠিকানা:');
+  L.push('পরিমাণ: ১টি','দাম: '+money(p.p),'লিংক: '+location.href.split('#')[0]+'#product-'+p.id,'','আমার নাম:','ফোন নম্বর:','সম্পূর্ণ ঠিকানা:');
   return L.join('\n')}
 function chatBtns(p,out){
   if(out)return '';var w=waNum(),m=msgrLink();if(!w&&!m)return '';
@@ -611,12 +616,19 @@ R.account=function(){
 var AD={q:'',uq:'',eD:false,eU:false,man:false};
 function adrAddr(){var a=$('#f-vill')?$('#f-vill').value.trim():'',b=$('#f-addr')?$('#f-addr').value.trim():'';return a&&b?a+', '+b:(a||b)}
 function adrNorm(s){return String(s||'').toLowerCase().replace(/\s+/g,'')}
+var ADM={'ক':'k','খ':'k','গ':'g','ঘ':'g','ঙ':'n','চ':'c','ছ':'c','জ':'j','ঝ':'j','ঞ':'n','ট':'t','ঠ':'t','ড':'d','ঢ':'d','ণ':'n','ত':'t','থ':'t','দ':'d','ধ':'d','ন':'n','প':'p','ফ':'p','ব':'b','ভ':'b','ম':'m','য':'j','র':'r','ল':'l','শ':'s','ষ':'s','স':'s','ড়':'r','ঢ়':'r','য়':'','ৎ':'t','ং':'n','ঁ':''};
+function adrSk(s){
+  s=String(s||'').toLowerCase().replace(/\s+/g,'');
+  if(/[ঀ-৿]/.test(s)){var o='';s=s.replace(/ড়/g,'ড়').replace(/য়/g,'য়');for(var i=0;i<s.length;i++){var c=s[i],n=s[i+1];if((c==='ড'||c==='ঢ'||c==='য')&&n==='়'){o+=c==='য'?'':'r';i++;continue}if(ADM[c])o+=ADM[c]}return o.replace(/(.)\1+/g,'$1')}
+  return s.replace(/sh/g,'s').replace(/ch/g,'c').replace(/ng/g,'n').replace(/[khgdtpb]h/g,function(m){return m[0]}).replace(/ph/g,'p').replace(/[aeiouhy]/g,'').replace(/w/g,'b').replace(/[zq]/g,function(m){return m==='z'?'j':'k'}).replace(/f/g,'p').replace(/v/g,'b').replace(/x/g,'ks').replace(/(.)\1+/g,'$1');
+}
+function adrMatch(name,q){var n=adrNorm(name),k=adrNorm(q);if(!k)return true;if(n.indexOf(k)>-1)return true;var a=adrSk(name),b=adrSk(q);return !!b&&a.indexOf(b)>-1}
 function adrList(){
-  var L=$('#adl');if(!L)return;var q=adrNorm(AD.q),r=DISTS.filter(function(x){return !q||adrNorm(x[0]).indexOf(q)>-1||x[1].toLowerCase().indexOf(q)===0});
+  var L=$('#adl');if(!L)return;var q=adrNorm(AD.q),r=DISTS.filter(function(x){return !q||adrNorm(x[0]).indexOf(q)>-1||x[1].toLowerCase().indexOf(q)===0||adrMatch(x[0],AD.q)});
   L.innerHTML=r.length?r.map(function(x){return '<button type="button" class="adi" data-ad="d" data-v="'+esc(x[0])+'">'+esc(x[0])+' <small>'+esc(x[1])+'</small></button>'}).join(''):'<div class="adn">এই নামে জেলা পাওয়া যায়নি। বানান মিলিয়ে দেখুন।</div>';
 }
 function adrChips(){
-  var C=$('#auc');if(!C)return;var d=$('#f-dist').value,L=(window.UPZ&&window.UPZ[d])||[],q=adrNorm(AD.uq),r=L.filter(function(x){return !q||adrNorm(x).indexOf(q)>-1});
+  var C=$('#auc');if(!C)return;var d=$('#f-dist').value,L=(window.UPZ&&window.UPZ[d])||[],q=adrNorm(AD.uq),r=L.filter(function(x){return adrMatch(x,AD.uq)});
   C.innerHTML=r.map(function(x){return '<button type="button" class="adc" data-ad="u" data-v="'+esc(x)+'">'+esc(x)+'</button>'}).join('')+(r.length?'':'<div class="adn">এই নামে উপজেলা পাওয়া যায়নি।</div>');
 }
 function adrVill(){
@@ -634,13 +646,13 @@ function adrProg(){
 function adrRender(){
   var D=$('#adrD');if(!D)return;var d=$('#f-dist').value,u=$('#f-area').value;
   if(d&&!AD.eD){D.innerHTML='<div class="adone"><span><small>জেলা</small><b>'+esc(d)+'</b></span><button type="button" data-ad="ed">বদলান</button></div>'}
-  else{D.innerHTML='<div class="adin"><input id="adq" autocomplete="off" placeholder="জেলার নাম লিখুন, যেমন রাজশা" value="'+esc(AD.q)+'"></div><div class="adl" id="adl"></div>';adrList()}
+  else{D.innerHTML='<div class="adin"><input id="adq" autocomplete="off" placeholder="জেলার নাম লিখুন (বাংলা বা English)" value="'+esc(AD.q)+'"></div><div class="adl" id="adl"></div>';adrList()}
   var W=$('#adrUw'),U=$('#adrU'),A=$('#adrAw');W.hidden=!(d&&!AD.eD);A.hidden=!(d&&u&&!AD.eD&&!AD.eU);
   if(d&&!AD.eD){
     var has=window.UPZ&&window.UPZ[d];
     if(u&&!AD.eU){U.innerHTML='<div class="adone"><span><small>'+esc(d)+' জেলার উপজেলা</small><b>'+esc(u)+'</b></span><button type="button" data-ad="eu">বদলান</button></div>'}
     else if(AD.man||!has){U.innerHTML='<div class="adin"><input id="aum" autocomplete="off" placeholder="উপজেলা বা থানার নাম লিখুন" value="'+esc(u)+'"></div>'+(has?'<button type="button" class="adk" data-ad="list">তালিকা থেকে বাছুন</button>':'')}
-    else{U.innerHTML='<div class="adin"><input id="auq" autocomplete="off" placeholder="উপজেলা খুঁজুন ('+bn(has.length)+'টি আছে)" value="'+esc(AD.uq)+'"></div><div class="adch" id="auc"></div><button type="button" class="adk" data-ad="man">তালিকায় নেই? নিজে লিখুন</button>';adrChips()}
+    else{U.innerHTML='<div class="adin"><input id="auq" autocomplete="off" placeholder="উপজেলা খুঁজুন, বাংলা বা English ('+bn(has.length)+'টি)" value="'+esc(AD.uq)+'"></div><div class="adch" id="auc"></div><button type="button" class="adk" data-ad="man">তালিকায় নেই? নিজে লিখুন</button>';adrChips()}
   }
   adrVill();
 }
@@ -731,7 +743,7 @@ function route(keep){
   });
   $('#nav').hidden=name==='product'||name==='cart'||name==='checkout';
   if(name==='checkout'){var s=$('#sum');if(s)s.innerHTML=sumHtml()}
-  if(!keep)window.scrollTo(0,0);badges();try{watchRatings()}catch(e){}try{adrInit();document.body.classList.toggle('onprod',/^#product-/.test(location.hash))}catch(e){}
+  if(!keep){window.scrollTo(0,0);requestAnimationFrame(function(){window.scrollTo(0,0)})}badges();try{watchRatings()}catch(e){}try{adrInit();document.body.classList.toggle('onprod',/^#product-/.test(location.hash))}catch(e){}
 }
 (function(){try{var q=new URLSearchParams(location.search),p=q.get('product')||q.get('p'),c=q.get('cat');
  if(p&&/^p\d+$/i.test(p))p=p.slice(1);if(q.get('src')==='story')st.story=true;
