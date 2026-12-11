@@ -40,6 +40,14 @@ html,body,#view{overflow-anchor:none}
 .cats{gap:10px}.cat{border-radius:16px}.cat .im{height:100px;padding-top:6px}.cat .im img{max-height:94px}.cat::before{width:84px;height:84px;top:8px}
 .cat .lb{margin:0 6px 6px;padding:4px 2px;min-height:34px;font-size:13px;border-radius:10px;line-height:1.25}
 .ct{border-radius:16px;padding:5px 5px 6px}.ct .im{height:86px}.ct .im img{max-height:80px}.ct .n{font-size:13px;min-height:30px;margin-top:4px}.ct .c{min-width:22px;padding:0 6px;font-size:11px;top:5px;right:5px}
+
+/* v16 */
+.sec a{display:inline-block;padding:10px 6px;margin:-10px -6px}
+.foot a,.plink a{display:inline-block;padding:8px 2px}
+.dgrid div b{font-size:13.5px}
+.cwa{border-radius:26px!important;min-height:48px;background:#1E7B4F!important;font-weight:600}
+.hcon{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.hcon a{flex:1;min-width:130px;min-height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-weight:600;color:#fff;font-size:14px}
+.mini{min-height:40px;padding:0 16px}.card a[href^=tel]{display:inline-block;padding:10px 0}
 </style>
 <script src="upazila.js" defer></script></head>
 <body>
@@ -362,13 +370,12 @@ R.home=function(){
     return '<a class="cat" href="#shop" data-a="cat" data-c="'+c[0]+'" style="background:'+TINTS[i]+'"><div class="im"><img src="'+c[1]+'.webp" alt="" loading="lazy" decoding="async"></div><div class="lb">'+c[2]+' →</div></a>';
   }).join('');
   var nw=P.filter(function(p){return p.t==='নতুন'}).slice(0,4).concat(P.filter(function(p){return !p.t})).slice(0,4);
-  return hero+'<div class="sec" style="margin-top:20px"><h2>সব ক্যাটাগরি</h2><a href="#shop" data-a="cat" data-c="all">সবগুলো</a></div>'+circ+trust+
+  return hero+'<div class="sec" style="margin-top:20px"><h2>সব ক্যাটাগরি</h2><a href="#shop" data-a="cat" data-c="all">সবগুলো</a></div>'+circ+
   '<div class="sec"><h2>জনপ্রিয় ক্যাটাগরি</h2></div><div class="cats">'+cats+'</div>'+
-  '<div class="offer"><div style="position:relative;z-index:1"><b>সারা বাংলাদেশে<br>হোম ডেলিভারি</b><span>ঢাকায় ২৪ ঘণ্টায়, বাইরে প্রায় ৩ দিনে</span></div><div class="tk">'+ic('truck',30)+'</div></div>'+
   flashHtml()+'<div class="why"><div><b><span>'+ic('check',18)+'</span>বিশ্বস্ত মান</b>দেখে বুঝে নিন, সমস্যা হলে ফেরত</div><div><b><span>'+ic('truck',18)+'</span>দ্রুত ডেলিভারি</b>ঢাকায় ২৪ ঘণ্টায়</div><div><b><span>'+ic('shield',18)+'</span>নিরাপদ পেমেন্ট</b>ক্যাশ অন ডেলিভারি, বিকাশ, নগদ</div><div><b><span>'+ic('heart',18)+'</span>মেয়েদের জন্য</b>পোশাক থেকে সাজ, সবই এক জায়গায়</div></div>'+
   (P.length>4?'<div class="sec"><h2>ট্রেন্ডিং এখন</h2><a href="#shop" data-a="cat" data-c="all">সব দেখুন</a></div><div class="hz">'+P.slice().sort(function(a,b){return (b.d||0)-(a.d||0)}).slice(0,8).map(card).join('')+'</div>':'')+
-  '<div class="sec"><h2>নতুন এসেছে</h2><a href="#shop" data-a="cat" data-c="all">সব দেখুন</a></div><div class="grid">'+nw.map(card).join('')+'</div>'+
-  '<div class="sec"><h2>উইন্টার কালেকশন</h2><a href="#shop" data-a="cat" data-c="hoodie">সব দেখুন</a></div><div class="grid">'+P.filter(function(p){return CG[p.c]==='n'}).slice(0,2).map(card).join('')+'</div>'+
+  (nw.length?'<div class="sec"><h2>নতুন এসেছে</h2><a href="#shop" data-a="cat" data-c="all">সব দেখুন</a></div><div class="grid">'+nw.map(card).join('')+'</div>':'')+
+  (function(){var w=P.filter(function(p){return CG[p.c]==='n'}).slice(0,2);return w.length?'<div class="sec"><h2>উইন্টার কালেকশন</h2><a href="#shop" data-a="cat" data-c="hoodie">সব দেখুন</a></div><div class="grid">'+w.map(card).join('')+'</div>':''})()+
   '<div class="sec"><h2>কসমেটিকস</h2></div><button class="strip" style="width:100%;text-align:left" data-a="soon"><div><b>স্কিনকেয়ার ও মেকআপ</b><span>শীঘ্রই আসছে</span></div><span style="color:var(--pink)">'+ic('lip',38)+'</span></button>'+footer();
 };
 function footer(){return '<footer class="foot"><div class="logo">সাজনী</div><p>মেয়েদের পছন্দের সব পোশাক ও সাজের জিনিস, এক ঠিকানায়।</p><div class="pay"><i>ক্যাশ অন ডেলিভারি</i><i>বিকাশ</i><i>নগদ</i></div>'+polLink()+contactLine()+(DEMO?'<p style="font-size:12px;opacity:.8">এটি প্রিভিউ — দাম ও পণ্য নমুনা।</p>':'')+'</footer>'}
@@ -438,8 +445,8 @@ R.product=function(id){
   '<div class="pmeta"><span class="stkp'+(soldout?' no':'')+'">'+(soldout?'স্টক নেই':'স্টকে আছে')+'</span><span>'+CN[p.c]+' · কোড '+pcode(p)+'</span></div><h1 class="pnm">'+esc(p.n)+'</h1>'+
   ratingLine(p.id)+'<div class="price"><b>'+money(p.p)+'</b>'+(p.o?'<s>'+money(p.o)+'</s><span class="off">'+bn(off(p))+'% ছাড়</span>':'')+'</div>'+(p.o?'<div class="psave">'+money(p.o-p.p)+' সাশ্রয় করছেন</div>':'')+
   (p.k[0]===''?'':'<div class="lab"><span>রং: '+CLR[st.color][0]+'</span></div><div class="opts">'+co+'</div>')+
-  (soldout?'<div class="note" style="background:#FDE6EE;color:#B3124D"><b>এই মুহূর্তে স্টক নেই</b></div>':'')+'<div class="lab"><span>সাইজ</span>'+((p.ch||(SITE.sg&&(SITE.sg.text||SITE.sg.image)))?'<button data-a="guide">সাইজ চার্ট</button>':'')+'</div><div class="opts">'+sz+'</div>'+smsg+guide+'<div class="dgrid"><div><b>ঢাকায়</b>২৪ ঘণ্টায় ডেলিভারি</div><div><b>ঢাকার বাইরে</b>প্রায় ৩ দিনে</div></div>'+(p.desc?'<details class="pdesc" open><summary>বিবরণ</summary><p style="white-space:pre-line">'+esc(p.desc)+'</p></details>':'')+'<div class="plink"><a href="#policy">রিটার্ন নীতিমালা দেখুন</a></div>'+
-  trust2()+reviewsHtml(p)+'<div class="sec"><h2>আপনার পছন্দ হতে পারে</h2></div><div class="grid">'+P.filter(function(x){return x.c===p.c&&x.id!==p.id}).concat(P.filter(function(x){return x.c!==p.c})).slice(0,4).map(card).join('')+'</div>'+
+  (soldout?'<div class="note" style="background:#FDE6EE;color:#B3124D"><b>এই মুহূর্তে স্টক নেই</b></div>':'')+'<div class="lab"><span>সাইজ</span>'+((p.ch||(SITE.sg&&(SITE.sg.text||SITE.sg.image)))?'<button data-a="guide">সাইজ চার্ট</button>':'')+'</div><div class="opts">'+sz+'</div>'+smsg+guide+'<div class="dgrid"><div><b>ঢাকায়</b>২৪ ঘণ্টায় ডেলিভারি</div><div><b>ঢাকার বাইরে</b>প্রায় ৩ দিনে</div><div><b>ক্যাশ অন ডেলিভারি</b>পণ্য দেখে টাকা দিন</div><div><b>ফ্রি রিটার্ন</b>সমস্যা হলে ফেরত</div></div>'+(p.desc?'<details class="pdesc" open><summary>বিবরণ</summary><p style="white-space:pre-line">'+esc(p.desc)+'</p></details>':'')+'<div class="plink"><a href="#policy">রিটার্ন নীতিমালা দেখুন</a></div>'+
+  reviewsHtml(p)+'<div class="sec"><h2>আপনার পছন্দ হতে পারে</h2></div><div class="grid">'+P.filter(function(x){return x.c===p.c&&x.id!==p.id}).concat(P.filter(function(x){return x.c!==p.c})).slice(0,4).map(card).join('')+'</div>'+
   '<div class="stick">'+(!soldout&&waNum()?'<button class="sico" data-a="wa" aria-label="হোয়াটসঅ্যাপে অর্ডার">'+ic('wa',24)+'</button>':'')+(!soldout&&msgrLink()?'<button class="sico ms" data-a="msgr" aria-label="মেসেজে অর্ডার">M</button>':'')+'<button class="btn alt" data-a="add" style="flex:1"'+(soldout?' disabled':'')+'>কার্টে নিন</button><button class="btn" data-a="buy" style="flex:1"'+(soldout?' disabled':'')+'>এখনই কিনুন</button></div></div></div>';
 };
 
@@ -501,7 +508,7 @@ R.cart=function(){
   return head('আপনার কার্ট','#shop')+items+couponBox()+'<div class="sum"><div><span>সাবটোটাল</span><span>'+money(t.s)+'</span></div>'+(t.disc?'<div style="color:#1E8E4E"><span>কুপন ছাড়</span><span>−'+money(t.disc)+'</span></div>':'')+'<div><span>ডেলিভারি চার্জ</span><span>চেকআউটে জানা যাবে</span></div><div class="tt"><span>মোট</span><span>'+money(t.s-t.disc)+'</span></div></div>'+(waNum()?'<div class="chat"><button class="cwa" data-a="cartwa">হোয়াটসঅ্যাপে অর্ডার পাঠান</button></div>':'')+'<div class="stick"><a class="btn block" href="#checkout">চেকআউটে যান '+ic('chev',20)+'</a></div>';
 };
 R.checkout=function(){
-  var _h=R.checkout0();return _h.replace(/(<\/form>)(?![\s\S]*<\/form>)/,'$1'+trust2());
+  return R.checkout0();
 };
 R.checkout0=function(){
   if(!cart.length)return R.cart();
@@ -726,7 +733,7 @@ R.policy=function(){
   '<div class="polsum"><b>সংক্ষেপে মনে রাখুন</b><ul><li>ডেলিভারি ম্যানের সামনে পণ্য চেক করুন</li><li>সমস্যা থাকলে ছবি তুলুন ও ফেরত দিন, কোনো খরচ নেই</li><li>সমস্যা সত্ত্বেও রেখে দিলে আগে ছবিসহ আমাদের জানান</li></ul></div>'+
   (CFG.phone?'<div class="note">'+ic('help',22)+'<span>যেকোনো প্রশ্নে কল করুন: <b>'+bn(esc(CFG.phone))+'</b></span></div>':'')+footer();
 };
-R.help=function(){return head('সাহায্য ও যোগাযোগ','#account')+''+(contactLine()?'<div class="card"><h2>যোগাযোগ</h2>'+contactLine().replace(' · ','<br>')+(CFG.phone?'<button class="mini" style="margin-top:8px" data-a="copy" data-v="'+esc(CFG.phone)+'">নম্বর কপি করুন</button>':'')+'</div>':'')+'<div class="card"><h2>এক্সচেঞ্জ ও ডেলিভারি</h2><p>সাইজ না মিললে বদলে নেওয়া যাবে। ঢাকায় ২৪ ঘণ্টায়, ঢাকার বাইরে প্রায় ৩ দিনে ডেলিভারি।</p></div>'};
+R.help=function(){return head('সাহায্য ও যোগাযোগ','#account')+''+(contactLine()?'<div class="card"><h2>যোগাযোগ</h2>'+contactLine().replace(' · ','<br>')+(CFG.phone?'<button class="mini" style="margin-top:8px" data-a="copy" data-v="'+esc(CFG.phone)+'">নম্বর কপি করুন</button>':'')+'</div>':'')+(function(){var w=waNum(),m=msgrLink();return (w||m)?'<div class="card"><h2>মেসেজ করুন</h2><p style="margin:0;color:var(--mut)">পণ্য বা অর্ডার নিয়ে যেকোনো প্রশ্নে সরাসরি লিখুন।</p><div class="hcon">'+(w?'<a style="background:#1E7B4F" href="https://wa.me/'+esc(w)+'" target="_blank" rel="noopener">WhatsApp</a>':'')+(m?'<a style="background:#1877F2" href="'+esc(m)+'" target="_blank" rel="noopener">Messenger</a>':'')+'</div></div>':''})()+'<div class="card"><h2>এক্সচেঞ্জ ও ডেলিভারি</h2><p>সাইজ না মিললে বদলে নেওয়া যাবে। ঢাকায় ২৪ ঘণ্টায়, ঢাকার বাইরে প্রায় ৩ দিনে ডেলিভারি।</p></div>'};
 
 function route(keep){
   var h=(location.hash||'#home').slice(1),name=h,arg=null,m=/^product-([A-Za-z0-9-]+)$/.exec(h);
@@ -743,7 +750,7 @@ function route(keep){
   });
   $('#nav').hidden=name==='product'||name==='cart'||name==='checkout';
   if(name==='checkout'){var s=$('#sum');if(s)s.innerHTML=sumHtml()}
-  if(!keep){window.scrollTo(0,0);requestAnimationFrame(function(){window.scrollTo(0,0)})}badges();try{watchRatings()}catch(e){}try{adrInit();document.body.classList.toggle('onprod',/^#product-/.test(location.hash))}catch(e){}
+  if(!keep){window.scrollTo(0,0);requestAnimationFrame(function(){window.scrollTo(0,0)})}badges();try{watchRatings()}catch(e){}try{adrInit();document.body.classList.toggle('onprod',/^#(product-|cart|checkout)/.test(location.hash))}catch(e){}
 }
 (function(){try{var q=new URLSearchParams(location.search),p=q.get('product')||q.get('p'),c=q.get('cat');
  if(p&&/^p\d+$/i.test(p))p=p.slice(1);if(q.get('src')==='story')st.story=true;
