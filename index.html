@@ -270,6 +270,7 @@ function badges(){
 function off(p){return p.o?Math.round((1-p.p/p.o)*100):0}
 
 
+function plink(p){var b=String((SITE.soc&&SITE.soc.share)||'').replace(/\/+$/,'');return b?b+'/p/'+encodeURIComponent(p.id):location.href.split('#')[0]+'#product-'+p.id}
 function absUrl(u){try{return new URL(u,location.href).href}catch(e){return u||''}}
 function itemImg(p,k){var n=(CLR[k]||[''])[0];return absUrl((p.ci&&n&&p.ci[n])||p.u||(p.g&&p.g[0])||'')}
 function cartMsg(){
@@ -279,7 +280,7 @@ function cartMsg(){
     L.push((i+1)+') '+p.n+' ('+pcode(p)+')');
     L.push('   সাইজ: '+l.s+(cn?' · রং: '+cn:'')+' · পরিমাণ: '+bn(l.q)+'টি');
     L.push('   দাম: '+money(p.p*l.q));
-    L.push('   লিংক: '+location.href.split('#')[0]+'#product-'+p.id,'')});
+    L.push('   লিংক: '+plink(p),'')});
   L.push('মোট: '+money(tot),'','আমার নাম:','ফোন নম্বর:','সম্পূর্ণ ঠিকানা:');return L.join('\n')}
 function shareImageFile(u){
   return fetch(u,{mode:'cors'}).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){return createImageBitmap(b)}).then(function(bm){
@@ -309,7 +310,7 @@ function orderMsg(p){
   var L=[hi,'','পণ্য: '+p.n,'পণ্য কোড: '+pcode(p)];
   if(p.k&&p.k[0]!==''&&CLR[st.color])L.push('রং: '+CLR[st.color][0]);
   if(st.size)L.push('সাইজ: '+st.size);
-  L.push('পরিমাণ: ১টি','দাম: '+money(p.p),'লিংক: '+location.href.split('#')[0]+'#product-'+p.id,'','আমার নাম:','ফোন নম্বর:','সম্পূর্ণ ঠিকানা:');
+  L.push('পরিমাণ: ১টি','দাম: '+money(p.p),'লিংক: '+plink(p),'','আমার নাম:','ফোন নম্বর:','সম্পূর্ণ ঠিকানা:');
   return L.join('\n')}
 function chatBtns(p,out){
   if(out)return '';var w=waNum(),m=msgrLink();if(!w&&!m)return '';
@@ -844,7 +845,7 @@ document.addEventListener('click',function(e){
   else if(a==='rm'){cart.splice(i,1);save();route(true);toast('কার্ট থেকে সরানো হয়েছে')}
 });
 document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.id==='cp-in'){e.preventDefault();applyCoupon(e.target.value)}if(e.key==='Escape')closeShare()});
-function shareData(){var p=byId(st.pid)||{n:'সাজনী',p:0};return {t:p.n+(p.p?' — '+money(p.p):'')+' | সাজনী',u:location.href}}
+function shareData(){var p=byId(st.pid)||{n:'সাজনী',p:0};return {t:p.n+(p.p?' — '+money(p.p):'')+' | সাজনী',u:(byId(st.pid)?plink(p):location.href)}}
 function openShare(){
   var d=shareData(),u=encodeURIComponent(d.u),t=encodeURIComponent(d.t);
   var L=[['Facebook','#1877F2','f','https://www.facebook.com/sharer/sharer.php?u='+u],['WhatsApp','#25D366','W','https://wa.me/?text='+t+'%20'+u],['Telegram','#229ED9','T','https://t.me/share/url?url='+u+'&text='+t],['X','#111','X','https://twitter.com/intent/tweet?text='+t+'&url='+u],['Pinterest','#E60023','P','https://pinterest.com/pin/create/button/?url='+u+'&description='+t],['ইমেইল','#6F5B68','@','mailto:?subject='+t+'&body='+u]];
