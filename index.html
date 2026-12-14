@@ -49,6 +49,51 @@ html,body,#view{overflow-anchor:none}
 .hcon{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.hcon a{flex:1;min-width:130px;min-height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-weight:600;color:#fff;font-size:14px}
 .mini{min-height:40px;padding:0 16px}.card a[href^=tel]{display:inline-block;padding:10px 0}
 </style>
+<style id="sjfx">
+/* স্মুথ অ্যানিমেশন ও অফার/সেভিংস ডিজাইন */
+.btn,.qty button,.chip,.cph button,.mini,.ib,.cwa{transition:transform .38s cubic-bezier(.34,1.56,.64,1),box-shadow .2s,background-color .2s}
+.btn:active,.qty button:active,.chip:active,.cph button:active,.mini:active,.ib:active,.cwa:active{transform:scale(.94);transition-duration:.08s}
+.ctoast{transition:opacity .25s,transform .4s cubic-bezier(.16,1,.3,1)}
+.sh{animation:sjsheet .42s cubic-bezier(.16,1,.3,1)}
+@keyframes sjsheet{from{transform:translate(-50%,40px);opacity:.4}to{transform:translate(-50%,0);opacity:1}}
+.ofr{background:#fff;border:1px solid #F8DCE7;border-radius:16px;padding:12px 14px 10px;margin:0 0 12px;box-shadow:0 6px 16px rgba(216,27,96,.08)}
+.ofm{font-weight:600;font-size:14px;line-height:1.5;margin-bottom:12px}
+.ofm b{color:var(--pink)}
+.ofm.sw{animation:sjsw .4s cubic-bezier(.16,1,.3,1)}
+@keyframes sjsw{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.bar{position:relative;height:8px;background:var(--blush);border-radius:99px;margin:0 0 12px}
+.bar .fl{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:linear-gradient(90deg,var(--pink),#FF8FB3);transition:width .7s cubic-bezier(.16,1,.3,1)}
+.bar .mk{position:absolute;top:50%;width:16px;height:16px;border-radius:50%;background:#fff;border:2px solid var(--blush-2);transform:translate(-100%,-50%);transition:transform .5s cubic-bezier(.34,1.56,.64,1),background .3s,border-color .3s}
+.bar .mk.on{background:var(--pink);border-color:var(--pink);transform:translate(-100%,-50%) scale(1.15)}
+.bl{display:grid;font-size:11.5px;color:var(--mut);line-height:1.35}
+.bl span{text-align:right;padding-left:4px}
+.bl span.on{color:var(--ok);font-weight:600}
+.svb{display:flex;gap:14px;align-items:center;background:#E7F6EC;border-radius:18px;padding:14px 16px;margin:0 0 12px;color:#1E6B3F}
+.svb.in{animation:sjpop .5s cubic-bezier(.16,1,.3,1)}
+@keyframes sjpop{from{opacity:0;transform:translateY(-8px) scale(.95)}to{opacity:1;transform:none}}
+.svb small{display:block;font-weight:600;font-size:13px}
+.svb .amt{font-size:30px;font-weight:700;line-height:1.2;color:#1E7B4F}
+.svb .pt{font-size:12.5px;color:#4D6B5A}
+.tick{width:46px;height:46px;flex:none}
+.tick circle{fill:none;stroke:#1E7B4F;stroke-width:3}
+.tick path{fill:none;stroke:#1E7B4F;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.tick.draw circle{stroke-dasharray:126;stroke-dashoffset:126;animation:sjdraw .3s ease-out forwards}
+.tick.draw path{stroke-dasharray:30;stroke-dashoffset:30;animation:sjdraw .17s .3s ease-out forwards}
+@keyframes sjdraw{to{stroke-dashoffset:0}}
+.ok .big .tick{width:58px;height:58px}
+.ok .big .tick circle,.ok .big .tick path{stroke:var(--pink)}
+.ok .svd{color:#1E7B4F;font-weight:600}
+.svl{color:#1E8E4E;font-weight:600}
+.svl span:first-child{display:flex;align-items:center;gap:6px}
+.rolling{display:inline-block;animation:sjbump .45s ease-out}
+@keyframes sjbump{40%{transform:scale(1.06)}}
+.ptr{position:fixed;left:50%;top:env(safe-area-inset-top,0px);z-index:90;width:40px;height:40px;margin-left:-20px;border-radius:50%;background:#fff;box-shadow:0 6px 18px rgba(216,27,96,.25);display:grid;place-items:center;transform:translateY(-60px);opacity:0;pointer-events:none}
+.ptr i{width:20px;height:20px;border-radius:50%;border:3px solid var(--blush-2);border-top-color:var(--pink)}
+.ptr.busy i{animation:sjspin .7s linear infinite}
+.ptr.rel{transition:transform .4s cubic-bezier(.16,1,.3,1),opacity .25s}
+@keyframes sjspin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.sh,.svb.in,.ofm.sw,.rolling,.tick.draw circle,.tick.draw path{animation:none!important}.tick.draw circle,.tick.draw path{stroke-dasharray:none;stroke-dashoffset:0}.bar .fl,.bar .mk,.btn,.ctoast{transition:none!important}}
+</style>
 <script src="upazila.js" defer></script></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -468,7 +513,7 @@ function showDiscBanner(){
   try{if(sessionStorage.getItem('sj_dbn'))return}catch(e){}
   var msg='',mx=0;P.forEach(function(p){mx=Math.max(mx,off(p))});
   var cps=DEMO?Object.keys(DEMO_CP).map(function(k){var c=DEMO_CP[k];return {code:k,type:c.type,value:c.value}}):PUBCP;
-  var best=null;cps.forEach(function(c){if(!best||c.value>best.value)best=c});
+  var best=null;cps.forEach(function(c){if(/^TIER/.test(c.code))return;if(!best||c.value>best.value)best=c});
   if(best)msg='🎉 কুপন '+best.code+' দিয়ে '+bn(best.type==='percent'?best.value+'%':'৳'+best.value)+' ছাড় পান!';
   else if(mx>0)msg='🎉 অভিনন্দন! সর্বোচ্চ '+bn(mx)+'% ছাড় চলছে!';
   if(!msg)return;
@@ -485,14 +530,77 @@ function tickFlash(){var f=document.querySelector('.flash');if(!f)return;var t=+
 setInterval(tickFlash,1000);
 function trust2(){return '<div class="tb"><div><span>'+ic('check',18)+'</span>ডেলিভারির সময় চেক করে নিন</div><div><span>'+ic('box',18)+'</span>সমস্যা হলে ফ্রি রিটার্ন</div><div><span>'+ic('shield',18)+'</span>ক্যাশ অন ডেলিভারি</div></div>'}
 function dcharge(){var d=st.dist;return !d?0:(d==='ঢাকা'?DELIV.dhaka:(NEAR.indexOf(d)>-1?DELIV.nearby:DELIV.outside))}
-function couponDisc(s){var c=st.cp;if(!c||s<c.min)return 0;var d=c.type==='percent'?Math.round(s*c.value/100):c.value;return Math.min(d,s)}
-function totals(){var s=cart.reduce(function(a,l){var p=byId(l.id);return a+(p?p.p*l.q:0)},0),d=cart.length?dcharge():0,x=couponDisc(s);if(DELIV.free>0&&s-x>=DELIV.free)d=0;return {s:s,d:d,disc:x,total:s-x+d}}
+var RV={},FX={next:{}};
+function RM(){return !!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)}
+function isTier(c){return /^TIER/.test(c.code)}
+function cdisc(c,s){if(!c||s<c.min)return 0;var d=c.type==='percent'?Math.round(s*c.value/100):c.value;return Math.min(d,s)}
+function couponDisc(s){return cdisc(st.cp,s)}
+function cpList(){return DEMO?Object.keys(DEMO_CP).map(function(k){var c=DEMO_CP[k];return {code:k,type:c.type,value:c.value,min:c.min||0}}):PUBCP}
+function subTot(){return cart.reduce(function(a,l){var p=byId(l.id);return a+(p?p.p*l.q:0)},0)}
+function offerSave(){return cart.reduce(function(a,l){var p=byId(l.id);return a+(p&&p.o>p.p?(p.o-p.p)*l.q:0)},0)}
+function curCp(s){
+  if(s===undefined)s=subTot();
+  var best=null,bd=0;
+  if(st.cp&&s>=st.cp.min){best=st.cp;bd=cdisc(st.cp,s)}
+  cpList().forEach(function(c){if(!isTier(c))return;var d=cdisc(c,s);if(d>bd){bd=d;best={code:c.code,type:c.type,value:c.value,min:c.min,tier:true}}});
+  return best;
+}
+function totals(){var s=subTot(),c=curCp(s),x=c?cdisc(c,s):0,dc=cart.length?dcharge():0,fr=DELIV.free>0&&cart.length>0&&(s-x)>=DELIV.free,d=fr?0:dc;return {s:s,d:d,disc:x,cp:c,free:fr,fd:fr?dc:0,osave:offerSave(),total:s-x+d}}
+function tiersChain(){
+  var arr=cpList().filter(function(c){return isTier(c)&&c.min>0&&c.value>0}).sort(function(a,b){return a.min-b.min});
+  var out=[],mx=0;
+  arr.forEach(function(c){var d=cdisc(c,c.min);if(d>mx){mx=d;out.push({at:c.min,txt:c.type==='percent'?bn(c.value)+'% ছাড়':money(c.value)+' ছাড়',k:'c'})}});
+  if(DELIV.free>0){var f=null;out.forEach(function(o){if(o.at===DELIV.free)f=o});if(f){f.txt+=' + ফ্রি ডেলিভারি';f.k='f'}else out.push({at:DELIV.free,txt:'ফ্রি ডেলিভারি',k:'f'})}
+  out.sort(function(a,b){return a.at-b.at});
+  return out.slice(0,4);
+}
+function needFree(s){if(!(DELIV.free>0))return 0;for(var x=s;x<s+50000;x++){var c=curCp(x);if(x-(c?cdisc(c,x):0)>=DELIV.free)return x-s}return 0}
+function offerBar(t){
+  var T=tiersChain();if(!T.length||!cart.length)return '';
+  var n=T.length,rc=0,frac=0,prev=0,next=null;
+  T.forEach(function(o){o.v=t.s;if(o.k==='c'){o.tg=o.at;o.on=t.s>=o.at}else{o.on=t.free;o.tg=o.on?o.at:t.s+needFree(t.s)}});
+  for(var i=0;i<n;i++){if(T[i].on){rc++;prev=T[i].at}else{next=T[i];frac=Math.max(0,Math.min(1,(T[i].v-prev)/Math.max(1,T[i].tg-prev)));break}}
+  var pct=Math.round((rc+frac)/n*1000)/10;
+  var msg=next?'আর <b>'+money(Math.ceil(next.tg-next.v))+'</b> যোগ করলে পাবেন <b>'+next.txt+'</b>':'দারুণ! সব অফারের ছাড় পেয়ে গেছেন';
+  var w0=RV.bar!=null?RV.bar:pct,m0=RV.mk!=null?RV.mk:rc;
+  FX.next.bar=pct;FX.next.mk=rc;FX.next.msg=msg;
+  return '<div class="ofr"><div class="ofm" data-m="'+esc(msg)+'">'+msg+'</div><div class="bar"><i class="fl" data-w="'+pct+'" style="width:'+w0+'%"></i>'+
+    T.map(function(o,k){return '<i class="mk'+(k<m0?' on':'')+'" data-on="'+(k<rc?1:0)+'" style="left:'+((k+1)/n*100)+'%"></i>'}).join('')+'</div>'+
+    '<div class="bl" style="grid-template-columns:repeat('+n+',1fr)">'+T.map(function(o,k){return '<span'+(k<rc?' class="on"':'')+'>'+money(o.at)+'<br>'+o.txt+'</span>'}).join('')+'</div></div>';
+}
+function tickSvg(c){return '<svg class="tick'+(c?' draw':'')+'" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="20"/><path d="M14 24l6 6 12-13"/></svg>'}
+function savingsBox(t){
+  var sv=t.osave+t.disc+t.fd;FX.next.sv=sv;FX.next.ck=t.cp?t.cp.code:'';
+  if(sv<=0)return '';
+  var parts=[];if(t.osave)parts.push('অফারে '+money(t.osave));if(t.disc)parts.push((t.cp&&t.cp.tier?'অফার ধাপে ':'কুপনে ')+money(t.disc));if(t.free)parts.push(t.fd?'ফ্রি ডেলিভারিতে '+money(t.fd):'ফ্রি ডেলিভারি');
+  var fresh=!RV.sv||(t.cp&&RV.ck!==t.cp.code);
+  return '<div class="svb'+(fresh?' in':'')+'">'+tickSvg(fresh)+'<div><small>অভিনন্দন! আপনি ছাড় পেয়েছেন</small><div class="amt" data-roll="sv" data-v="'+sv+'">'+money(sv)+'</div><div class="pt">'+parts.join(' + ')+'</div></div></div>';
+}
+function fx(){
+  var rm=RM();
+  document.querySelectorAll('[data-roll]').forEach(function(el){
+    var k=el.getAttribute('data-roll'),to=+el.getAttribute('data-v'),from=RV[k];RV[k]=to;
+    if(rm||from==null||from===to)return;
+    var t0=performance.now(),d=450;el.classList.add('rolling');
+    (function f(t){var p=Math.min(1,(t-t0)/d),e=1-Math.pow(1-p,3);el.textContent=money(Math.round(from+(to-from)*e));if(p<1)requestAnimationFrame(f);else{el.textContent=money(to);el.classList.remove('rolling')}})(t0);
+  });
+  var go=function(fn){requestAnimationFrame(function(){requestAnimationFrame(fn)})};
+  document.querySelectorAll('.bar .fl[data-w]').forEach(function(el){go(function(){el.style.width=el.getAttribute('data-w')+'%'})});
+  document.querySelectorAll('.bar .mk[data-on="1"]').forEach(function(el){go(function(){el.classList.add('on')})});
+  var m=document.querySelector('.ofm[data-m]');if(m&&!rm&&RV.msg!=null&&RV.msg!==m.getAttribute('data-m'))m.classList.add('sw');
+  for(var k in FX.next)RV[k]=FX.next[k];FX.next={};
+}
 function cpDesc(c){return (c.type==='percent'?bn(c.value)+'% ছাড়':money(c.value)+' ছাড়')+(c.min?', ন্যূনতম '+money(c.min):'')}
 function couponBox(){
-  var c=st.cp,t=totals();
-  var hint=PUBCP.length&&!c?'<div class="cph">'+PUBCP.slice(0,3).map(function(x){return '<button type="button" data-a="cpuse" data-v="'+esc(x.code)+'">'+esc(x.code)+' · '+cpDesc(x)+'</button>'}).join('')+'</div>':(DEMO&&!c?'<div class="cph"><button type="button" data-a="cpuse" data-v="SAJONI10">SAJONI10 · ১০% ছাড়, ন্যূনতম ৳১,০০০</button></div>':'');
-  return '<div class="cpn"><div class="cpr"><input id="cp-in" placeholder="কুপন কোড লিখুন" value="'+(c?esc(c.code):'')+'" autocomplete="off" autocapitalize="characters"><button class="btn alt" type="button" data-a="cpapply">'+(c?'বদলান':'প্রয়োগ')+'</button></div>'+
-  (c?'<div class="cpok">'+ic('check',18)+'<span><b>'+esc(c.code)+'</b> '+(t.disc?'প্রয়োগ হয়েছে — '+money(t.disc)+' ছাড়':'— আরও '+money(c.min-t.s)+' কিনলে ছাড় পাবেন')+'</span><button type="button" data-a="cprm" aria-label="কুপন সরান">'+ic('trash',18)+'</button></div>':hint)+'</div>';
+  var c=st.cp,t=totals(),au=(t.cp&&t.cp.tier)?t.cp:null;
+  var pub=PUBCP.filter(function(x){return !isTier(x)});
+  var hint=pub.length&&!c?'<div class="cph">'+pub.slice(0,3).map(function(x){return '<button type="button" data-a="cpuse" data-v="'+esc(x.code)+'">'+esc(x.code)+' · '+cpDesc(x)+'</button>'}).join('')+'</div>':(DEMO&&!c?'<div class="cph"><button type="button" data-a="cpuse" data-v="SAJONI10">SAJONI10 · ১০% ছাড়, ন্যূনতম ৳১,০০০</button></div>':'');
+  var box='';
+  if(c){var m=t.cp===c?'প্রয়োগ হয়েছে — '+money(t.disc)+' ছাড়':(t.s<c.min?'— আরও '+money(c.min-t.s)+' কিনলে ছাড় পাবেন':'— অফার ধাপের ছাড়টা বেশি, তাই সেটাই বসেছে');
+    box='<div class="cpok">'+ic('check',18)+'<span><b>'+esc(c.code)+'</b> '+m+'</span><button type="button" data-a="cprm" aria-label="কুপন সরান">'+ic('trash',18)+'</button></div>';
+  }else if(au){box='<div class="cpok">'+ic('check',18)+'<span>অফার ধাপের ছাড় বসে গেছে — '+money(t.disc)+'</span></div>'+hint}
+  else box=hint;
+  return '<div class="cpn"><div class="cpr"><input id="cp-in" placeholder="কুপন কোড লিখুন" value="'+(c?esc(c.code):'')+'" autocomplete="off" autocapitalize="characters"><button class="btn alt" type="button" data-a="cpapply">'+(c?'বদলান':'প্রয়োগ')+'</button></div>'+box+'</div>';
 }
 function applyCoupon(code){
   code=String(code||'').trim().toUpperCase();
@@ -506,7 +614,7 @@ R.cart=function(){
   if(!cart.length)return head('আপনার কার্ট')+'<div class="empty"><div class="big">'+ic('bag',36)+'</div><b>কার্ট খালি</b><p>পছন্দের পোশাক কার্টে যোগ করুন।</p><a class="btn" href="#shop">কেনাকাটা শুরু করুন</a></div>';
   var t=totals();
   var items=cart.map(function(l,i){var p=byId(l.id);return '<div class="ci"><div class="ph" style="background:'+tint(p)+'"><img loading="lazy" decoding="async" src="'+esc(imgSrc(p))+'" alt=""></div><div class="in"><div class="t"><a href="#product-'+p.id+'">'+esc(p.n)+'</a><button class="rm" data-a="rm" data-i="'+i+'" aria-label="সরান">'+ic('trash',20)+'</button></div><small>সাইজ: '+esc(l.s)+(CLR[l.k][0]?' · রং: '+esc(CLR[l.k][0]):'')+'</small><div class="bt"><b style="font-size:17px;color:var(--pink)">'+money(p.p*l.q)+'</b><div class="qty"><button data-a="dec" data-i="'+i+'" aria-label="কমান">'+ic('minus',16)+'</button><b>'+bn(l.q)+'</b><button data-a="inc" data-i="'+i+'" aria-label="বাড়ান">'+ic('plus',16)+'</button></div></div></div></div>'}).join('');
-  return head('আপনার কার্ট','#shop')+items+couponBox()+'<div class="sum"><div><span>সাবটোটাল</span><span>'+money(t.s)+'</span></div>'+(t.disc?'<div style="color:#1E8E4E"><span>কুপন ছাড়</span><span>−'+money(t.disc)+'</span></div>':'')+'<div><span>ডেলিভারি চার্জ</span><span>চেকআউটে জানা যাবে</span></div><div class="tt"><span>মোট</span><span>'+money(t.s-t.disc)+'</span></div></div>'+(waNum()?'<div class="chat"><button class="cwa" data-a="cartwa">হোয়াটসঅ্যাপে অর্ডার পাঠান</button></div>':'')+'<div class="stick"><a class="btn block" href="#checkout">চেকআউটে যান '+ic('chev',20)+'</a></div>';
+  return head('আপনার কার্ট','#shop')+offerBar(t)+items+couponBox()+savingsBox(t)+'<div class="sum"><div><span>সাবটোটাল</span><span>'+money(t.s)+'</span></div>'+(t.disc?'<div style="color:#1E8E4E"><span>'+(t.cp&&t.cp.tier?'অফার ধাপের ছাড়':'কুপন ছাড়')+'</span><span>−'+money(t.disc)+'</span></div>':'')+'<div><span>ডেলিভারি চার্জ</span><span>'+(t.free?'<b style="color:#1E8E4E">ফ্রি</b>':'চেকআউটে জানা যাবে')+'</span></div><div class="tt"><span>মোট</span><span data-roll="tot" data-v="'+(t.s-t.disc)+'">'+money(t.s-t.disc)+'</span></div></div>'+(waNum()?'<div class="chat"><button class="cwa" data-a="cartwa">হোয়াটসঅ্যাপে অর্ডার পাঠান</button></div>':'')+'<div class="stick"><a class="btn block" href="#checkout">চেকআউটে যান '+ic('chev',20)+'</a></div>';
 };
 R.checkout=function(){
   return R.checkout0();
@@ -533,12 +641,13 @@ R.checkout0=function(){
 };
 function sumHtml(){
   var t=totals(),pa=document.getElementById('payamt');if(pa)pa.textContent=money(t.total)+(st.dist?'':' (জেলা বাছলে ডেলিভারি যোগ হবে)');
-  var fh=(DELIV.free>0&&cart.length&&(t.s-t.disc)<DELIV.free)?'<div style="color:#1E8E4E;font-size:12.5px"><span>আরও '+money(DELIV.free-(t.s-t.disc))+' কিনলে ডেলিভারি ফ্রি</span><span></span></div>':'';
-  return '<div><span>সাবটোটাল</span><span>'+money(t.s)+'</span></div>'+(t.disc?'<div style="color:#1E8E4E"><span>কুপন ছাড় ('+esc(st.cp.code)+')</span><span>−'+money(t.disc)+'</span></div>':'')+'<div><span>ডেলিভারি ('+(st.dist||'জেলা বাছুন')+')</span><span>'+(st.dist?money(t.d):'—')+'</span></div>'+fh+'<div class="tt"><span>মোট</span><span>'+money(t.total)+'</span></div>';
+  var fh=(DELIV.free>0&&cart.length&&!t.free)?'<div style="color:#1E8E4E;font-size:12.5px"><span>আরও '+money(needFree(t.s))+' কিনলে ডেলিভারি ফ্রি</span><span></span></div>':'';
+  var sv=t.osave+t.disc+t.fd;
+  return '<div><span>সাবটোটাল</span><span>'+money(t.s)+'</span></div>'+(t.disc?'<div style="color:#1E8E4E"><span>'+(t.cp&&t.cp.tier?'অফার ধাপের ছাড়':'কুপন ছাড় ('+esc(t.cp.code)+')')+'</span><span>−'+money(t.disc)+'</span></div>':'')+'<div><span>ডেলিভারি ('+(st.dist||'জেলা বাছুন')+')</span><span>'+(t.free&&st.dist?'<b style="color:#1E8E4E">ফ্রি</b>':(st.dist?money(t.d):'—'))+'</span></div>'+fh+(sv>0?'<div class="svl"><span>'+ic('check',16)+' আপনি মোট বাঁচাচ্ছেন</span><span data-roll="csv" data-v="'+sv+'">'+money(sv)+'</span></div>':'')+'<div class="tt"><span>মোট</span><span data-roll="ctot" data-v="'+t.total+'">'+money(t.total)+'</span></div>';
 }
 R.done=function(){
   var o=st.last;if(!o)return R.home();
-  return '<div class="ok"><div class="big">'+ic('check',44)+'</div><h1>অর্ডার সম্পন্ন!</h1><p style="color:var(--mut)">আপনার অর্ডার সংরক্ষিত হয়েছে। আমরা শীঘ্রই কনফার্ম করব।</p><div class="oid">'+o.id+'</div><p>মোট: <b>'+money(o.total)+'</b> · '+o.payn+'</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px"><a class="btn" href="#shop">কেনাকাটা চালিয়ে যান</a><a class="btn alt" href="#account">অর্ডার ট্র্যাক করুন</a></div></div>';
+  return '<div class="ok"><div class="big">'+tickSvg(true)+'</div><h1>অর্ডার সম্পন্ন!</h1><p style="color:var(--mut)">আপনার অর্ডার সংরক্ষিত হয়েছে। আমরা শীঘ্রই কনফার্ম করব।</p><div class="oid">'+o.id+'</div><p>মোট: <b>'+money(o.total)+'</b> · '+o.payn+'</p>'+(o.saved>0?'<p class="svd">এই অর্ডারে আপনি <b>'+money(o.saved)+'</b> বাঁচিয়েছেন</p>':'')+'<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px"><a class="btn" href="#shop">কেনাকাটা চালিয়ে যান</a><a class="btn alt" href="#account">অর্ডার ট্র্যাক করুন</a></div></div>';
 };
 
 /* ===== অ্যাকাউন্ট ===== */
@@ -751,7 +860,7 @@ function route(keep){
   });
   $('#nav').hidden=name==='product'||name==='cart'||name==='checkout';
   if(name==='checkout'){var s=$('#sum');if(s)s.innerHTML=sumHtml()}
-  if(!keep){window.scrollTo(0,0);requestAnimationFrame(function(){window.scrollTo(0,0)})}badges();try{watchRatings()}catch(e){}try{adrInit();document.body.classList.toggle('onprod',/^#(product-|cart|checkout)/.test(location.hash))}catch(e){}
+  if(!keep){window.scrollTo(0,0);requestAnimationFrame(function(){window.scrollTo(0,0)})}badges();try{fx()}catch(e){}try{watchRatings()}catch(e){}try{adrInit();document.body.classList.toggle('onprod',/^#(product-|cart|checkout)/.test(location.hash))}catch(e){}
 }
 (function(){try{var q=new URLSearchParams(location.search),p=q.get('product')||q.get('p'),c=q.get('cat');
  if(p&&/^p\d+$/i.test(p))p=p.slice(1);if(q.get('src')==='story')st.story=true;
@@ -931,7 +1040,7 @@ document.addEventListener('change',function(e){
   if(e.target.id==='f-phone'&&!DEMO){var ph=en(e.target.value).replace(/\D/g,'');if(/^(?:88)?01\d{9}$/.test(ph)){clearTimeout(incT);incT=setTimeout(function(){rpc('save_incomplete',{p_name:($('#f-name')||{}).value||'',p_phone:ph,p_items:cart.map(function(l){var p=byId(l.id);return {id:String(l.id),name:p?p.n:'',qty:l.q,price:p?p.p:0}}),p_total:totals().total}).catch(function(){})},800)}}
   if(e.target.id==='sort'){st.sort=e.target.value;route(true)}
   else if(e.target.name==='pay'){st.pay=e.target.value;$('#txw').hidden=st.pay==='cod'}
-  else if(e.target.id==='f-dist'){st.dist=e.target.value;$('#sum').innerHTML=sumHtml()}
+  else if(e.target.id==='f-dist'){st.dist=e.target.value;$('#sum').innerHTML=sumHtml();try{fx()}catch(x){}}
 });
 document.addEventListener('submit',function(e){
   var f=e.target;
@@ -992,21 +1101,48 @@ document.addEventListener('submit',function(e){
   var payn={cod:'ক্যাশ অন ডেলিভারি',bkash:'বিকাশ',nagad:'নগদ'}[st.pay];
   var items=cart.map(function(l){var p=byId(l.id);return '<div>'+esc(p.n)+' ('+esc(l.s)+(CLR[l.k][0]?', '+esc(CLR[l.k][0]):'')+') × '+bn(l.q)+'</div>'}).join('');
   var btn=document.querySelector('#co button[type=submit]');
+  var t0x=totals(),sv0=t0x.osave+t0x.disc+t0x.fd,cc0=curCp();
   function finish(id,tot){
-    var o={id:id,name:v.name,phone:v.phone,total:tot,payn:payn,status:'নতুন অর্ডার',items:items,date:new Date().toISOString()};
-    if(v.save)saveAddr(v);orders.unshift(o);st.last=o;st.cp=null;cart=[];ls('sj_lt',Date.now());save();location.hash='done';
+    var o={id:id,name:v.name,phone:v.phone,total:tot,payn:payn,status:'নতুন অর্ডার',items:items,date:new Date().toISOString(),saved:sv0};
+    if(v.save)saveAddr(v);orders.unshift(o);st.last=o;st.cp=null;cart=[];RV={};FX.next={};ls('sj_lt',Date.now());save();location.hash='done';
   }
   if(DEMO){finish('SJ'+Date.now().toString(36).toUpperCase().slice(-6),total);return}
   if(btn){btn.disabled=true}
   var note=cart.map(function(l){var p=byId(l.id);return p.n+' — সাইজ: '+l.s+(CLR[l.k][0]?', রং: '+CLR[l.k][0]:'')}).join(' | ');
   var body={p_name:v.name,p_phone:v.phone,p_district:distEn(v.dist),p_upazila:v.area,p_address:v.addr,p_note:note,
     p_items:cart.map(function(l){return {id:String(l.id),qty:l.q,s:l.s,c:(CLR[l.k]||[''])[0]}}),
-    p_payment_method:{cod:'Cash on Delivery',bkash:'bKash',nagad:'Nagad'}[st.pay],p_transaction_id:st.pay==='cod'?null:v.tx,p_coupon:st.cp?st.cp.code:null};
+    p_payment_method:{cod:'Cash on Delivery',bkash:'bKash',nagad:'Nagad'}[st.pay],p_transaction_id:st.pay==='cod'?null:v.tx,p_coupon:cc0?cc0.code:null};
   fetch(CFG.SB_URL+'/rest/v1/rpc/place_order',{method:'POST',headers:{apikey:CFG.SB_KEY,Authorization:'Bearer '+CFG.SB_KEY,'Content-Type':'application/json'},body:JSON.stringify(body)})
   .then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j&&j.message||('HTTP '+r.status));return j})})
   .then(function(j){var r0=Array.isArray(j)?j[0]:j;finish(String(r0&&r0.order_number||'SJ'+Date.now().toString(36).toUpperCase().slice(-6)),Number(r0&&r0.total)||total)})
   .catch(function(err){if(btn)btn.disabled=false;toast('অর্ডার হয়নি: '+String(err.message||'আবার চেষ্টা করুন').slice(0,80))});
 });
+
+/* পুল-টু-রিফ্রেশ: টানে বাধা (৩৫%), ছাড়লে ডেটা নতুন করে আনে */
+(function(){
+  if(!('ontouchstart' in window))return;
+  var el=document.createElement('div');el.className='ptr';el.setAttribute('aria-hidden','true');el.innerHTML='<i></i>';document.body.appendChild(el);
+  var y0=0,pull=0,on=false,busy=false,TH=44;
+  function ok(){return !busy&&(window.pageYOffset||0)<=0&&/^(#home|#shop|)$/.test(location.hash)&&$('#sheet').hidden&&!document.querySelector('.hdr.open')}
+  function setY(v){el.style.transform='translateY('+(v-52)+'px) rotate('+(v*5)+'deg)';el.style.opacity=Math.min(1,v/30)}
+  document.addEventListener('touchstart',function(e){if(e.touches.length!==1||!ok()){on=false;return}y0=e.touches[0].clientY;pull=0;on=true;el.classList.remove('rel')},{passive:true});
+  document.addEventListener('touchmove',function(e){
+    if(!on)return;var dy=e.touches[0].clientY-y0;
+    if(dy<=0||(window.pageYOffset||0)>0){if(pull>0){el.classList.add('rel');setY(0)}on=false;pull=0;return}
+    pull=Math.min(80,dy*0.35);if(e.cancelable)e.preventDefault();setY(pull);
+  },{passive:false});
+  function end(){
+    if(!on)return;on=false;
+    el.classList.add('rel');
+    if(pull>=TH){
+      busy=true;el.classList.add('busy');setY(TH);var t0=Date.now();
+      var done=function(){setTimeout(function(){try{route(true)}catch(x){}el.classList.remove('busy');setY(0);el.style.opacity=0;busy=false;toast('আপডেট হয়েছে')},Math.max(0,700-(Date.now()-t0)))};
+      try{loadLive().then(done,done)}catch(x){done()}
+    }else setY(0);
+    pull=0;
+  }
+  document.addEventListener('touchend',end,{passive:true});document.addEventListener('touchcancel',end,{passive:true});
+})();
 $('#nav').hidden=false;
 if(DEMO){P.forEach(function(p){if(p.o)p.se=Date.now()+(5*3600+17*60)*1000});route()}else{route();loadLive().then(function(){route();refreshUser()})}
 setTimeout(tryDisc,900);fdot();
